@@ -37,3 +37,12 @@ def greet_user(request:Request):
     return{
         "greet":f"Hello {query_params.get("name")}, how are you? Your age is {query_params.get("age")}"
     }
+
+## different types of HTTP methods
+
+@app.post("/create_product")
+def create_products():
+    return {"status":"product created successfully....."}
+
+
+
