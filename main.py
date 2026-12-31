@@ -66,6 +66,20 @@ def update_products(product_id: int, product_data: ProductDTO):
         "status": "product not found and could not be updated"
     }
 
+@app.delete("/delete_product/{product_id}")
+def delete_product(product_id: int):
+    for index, oneProduct in enumerate(products):
+        if oneProduct.get("id") == product_id:
+            deleted_product = products.pop(index)
+
+            return {
+                "status": "product deleted successfully",
+                "product": deleted_product
+            }
+
+    return {
+        "status": "product not found and could not be deleted"
+    }
     
 
 
