@@ -1,5 +1,6 @@
 from fastapi import FastAPI, Request
 from mockData import products
+from dtos import ProductDTO
 
 app=FastAPI()
 
@@ -39,10 +40,11 @@ def greet_user(request:Request):
     }
 
 ## different types of HTTP methods
-
+# how to validate data
 @app.post("/create_product")
-def create_products():
+def create_products(data:ProductDTO):
     return {"status":"product created successfully....."}
+
 
 
 
