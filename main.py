@@ -51,6 +51,22 @@ def create_products(data: ProductDTO):
         "data": product_data
     }
 
+@app.put("/update_product/{product_id}")
+def update_products(product_id: int, product_data: ProductDTO):
+    for index, oneProduct in enumerate(products):
+        if oneProduct.get("id") == product_id:
+            products[index] = product_data.model_dump()
+
+            return {
+                "status": "product updated successfully",
+                "product": products[index]
+            }
+
+    return {
+        "status": "product not found and could not be updated"
+    }
+
+    
 
 
 
