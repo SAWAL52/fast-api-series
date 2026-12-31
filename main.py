@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from mockData import products
 
 app=FastAPI()
@@ -25,9 +25,15 @@ def get_one_product(product_id:int):
     }
 
 
-
 @app.get("/contact")
 def contact():
     return "You can connect us any time! "
 
-
+#Query parameters
+@app.get("/greet")
+def greet_user(request:Request):
+    query_params=dict(request.query_params)
+    print(query_params)
+    return{
+        "greet":f"Hello {query_params.get("name")}, how are you? Your age is {query_params.get("age")}"
+    }
