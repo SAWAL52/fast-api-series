@@ -41,9 +41,15 @@ def greet_user(request:Request):
 
 ## different types of HTTP methods
 # how to validate data
-@app.post("/create_product")
-def create_products(data:ProductDTO):
-    return {"status":"product created successfully....."}
+@app.post("/create_products")
+def create_products(data: ProductDTO):
+    product_data = data.model_dump()
+    products.append(product_data)
+
+    return {
+        "status": "product created successfully",
+        "data": product_data
+    }
 
 
 
